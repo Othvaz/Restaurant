@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(15, 23, 42, 0.55);
+        }
+        .ce-placeholder:empty:before{
+            content: attr(data-placeholder);
+            color: rgba(0, 0, 0, 0.55);
+            pointer-events: none;
+            display: block;
+            white-space: pre-wrap;
+        }
+        .ce-placeholder:focus:before{
+            content:"";
+            display: none;
+        }
+        .ce-placeholder{
+            border: 0 none;
+            outline: none;
+        }
+        .ce-placeholder:focus{
+            border: 0 none;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-600 text-slate-100">
+    <div class="relative min-h-screen px-6 pb-16 pt-12 lg:pt-16">
+        <div class="pointer-events-none absolute inset-0 -z-10 bg-gray-600]"></div>
+        <div class="mx-auto flex max-w-6xl flex-col gap-12">
+            <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <h1 class="text-3xl font-semibold tracking-tight text-white">Royal Reef Reservations</h1>
+                </div>
+            </header>
+
+            <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+                <section class="rounded-3xl bg-transparent p-6">
+                    <h2 class="text-lg font-semibold text-white items-center text-center">Table Booking List</h2>
+                    <div class="table w-full">
+                        <div class="table-header-group">
+                            <div class="table-row text-center text-xs font-semibold uppercase tracking-widest text-slate-400">
+                                <div class="table-cell text-white border-slate-800 px-4 py-3">Table</div>
+                                <div class="table-cell text-white border-slate-800 px-4 py-3">Occupancy</div>
+                                <div class="table-cell text-white border-slate-800 px-4 py-3">Seats</div>
+                            </div>
+                        </div>
+                        <div class="table-row-group text-sm">
+                            <div class="table-row text-center bg-amber-50">
+                                <div class="table-cell border-b rounded-tl-md border-slate-800 px-4 py-3 text-black">Table 1</div>
+                                <div id="table1" class="table-cell border-b border-slate-800 px-4 py-3 font-medium uppercase tracking-wide text-black transition-colors duration-200 cursor-pointer hover:bg-indigo-500/30 hover:text-black" onclick="handleOccClick(1)">?</div>
+                                <div class="table-cell border-b rounded-tr-md border-slate-800 px-4 py-3 text-black">
+                                    <div class="flex items-center justify-center gap-3">
+                                        <button onclick="handleSeatChange(1, -1)" class="flex h-8 w-8 items-center justify-center rounded-full border border-black text-lg font-semibold text-black transition hover:border-black hover:bg-indigo-500/30 hover:text-black">-</button>
+                                        <span id="table1S" class="min-w-[28px] text-base font-semibold">?</span>
+                                        <button onclick="handleSeatChange(1, 1)" class="flex h-8 w-8 items-center justify-center rounded-full border border-black text-lg font-semibold text-black transition hover:border-black hover:bg-indigo-500/30 hover:text-black">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-row-group text-sm">
+                            <div class="table-row text-center bg-amber-50">
+                                <div class="table-cell border-b border-slate-800 px-4 py-3 text-black">Table 2</div>
+                                <div id="table2" class="table-cell border-b border-slate-800 px-4 py-3 font-medium uppercase tracking-wide text-black transition-colors duration-200 cursor-pointer hover:bg-indigo-500/30 hover:text-black" onclick="handleOccClick(2)">?</div>
+                                <div class="table-cell border-b border-slate-800 px-4 py-3 text-black">
+                                    <div class="flex items-center justify-center gap-3">
+                                        <button onclick="handleSeatChange(2, -1)" class="flex h-8 w-8 items-center justify-center rounded-full border border-black text-lg font-semibold text-black transition hover:border-black hover:bg-indigo-500/30 hover:text-black">-</button>
+                                        <span id="table2S" class="min-w-[28px] text-base font-semibold">?</span>
+                                        <button onclick="handleSeatChange(2, 1)" class="flex h-8 w-8 items-center justify-center rounded-full border border-black text-lg font-semibold text-black transition hover:border-black hover:bg-indigo-500/30 hover:text-black">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-row-group text-sm">
+                            <div class="table-row text-center bg-amber-50">
+                                <div class="table-cell border-b border-slate-800 px-4 py-3 text-black">Table 3</div>
+                                <div id="table3" class="table-cell border-b border-slate-800 px-4 py-3 font-medium uppercase tracking-wide text-black transition-colors duration-200 cursor-pointer hover:bg-indigo-500/30 hover:text-black" onclick="handleOccClick(3)">?</div>
+                                <div class="table-cell border-b border-slate-800 px-4 py-3 text-black">
+                                    <div class="flex items-center justify-center gap-3">
+                                        <button onclick="handleSeatChange(3, -1)" class="flex h-8 w-8 items-center justify-center rounded-full border border-black text-lg font-semibold text-black transition hover:border-black hover:bg-indigo-500/30 hover:text-black">-</button>
+                                        <span id="table3S" class="min-w-[28px] text-base font-semibold">?</span>
+                                        <button onclick="handleSeatChange(3, 1)" class="flex h-8 w-8 items-center justify-center rounded-full border border-black text-lg font-semibold text-black transition hover:border-black hover:bg-indigo-500/30 hover:text-black">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-row-group text-sm">
+                            <div class="table-row text-center bg-amber-50">
+                                <div class="table-cell border-b border-slate-800 px-4 py-3 text-black">Table 4</div>
+                                <div id="table4" class="table-cell border-b border-slate-800 px-4 py-3 font-medium uppercase tracking-wide text-black transition-colors duration-200 cursor-pointer hover:bg-indigo-500/30 hover:text-black" onclick="handleOccClick(4)">?</div>
+                                <div class="table-cell border-b border-slate-800 px-4 py-3 text-black">
+                                    <div class="flex items-center justify-center gap-3">
+                                        <button onclick="handleSeatChange(4, -1)" class="flex h-8 w-8 items-center justify-center rounded-full border border-black text-lg font-semibold text-black transition hover:border-black hover:bg-indigo-500/30 hover:text-black">-</button>
+                                        <span id="table4S" class="min-w-[28px] text-base font-semibold">?</span>
+                                        <button onclick="handleSeatChange(4, 1)" class="flex h-8 w-8 items-center justify-center rounded-full border border-black text-lg font-semibold text-black transition hover:border-black hover:bg-indigo-500/30 hover:text-black">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-row-group text-sm">
+                            <div class="table-row text-center bg-amber-50">
+                                <div class="table-cell border-b rounded-bl-md border-slate-800 px-4 py-3 text-black">Table 5</div>
+                                <div id="table5" class="table-cell border-b border-slate-800 px-4 py-3 font-medium uppercase tracking-wide text-black transition-colors duration-200 cursor-pointer hover:bg-indigo-500/30 hover:text-black" onclick="handleOccClick(5)">?</div>
+                                <div class="table-cell border-b rounded-br-md border-slate-800 px-4 py-3 text-black">
+                                    <div class="flex items-center justify-center gap-3">
+                                        <button onclick="handleSeatChange(5, -1)" class="flex h-8 w-8 items-center justify-center rounded-full border border-black text-lg font-semibold text-black transition hover:border-black hover:bg-indigo-500/30 hover:text-black">-</button>
+                                        <span id="table5S" class="min-w-[28px] text-base font-semibold">?</span>
+                                        <button onclick="handleSeatChange(5, 1)" class="flex h-8 w-8 items-center justify-center rounded-full border border-black text-lg font-semibold text-black transition hover:border-black hover:bg-indigo-500/30 hover:text-black">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="flex flex-col items-center gap-4 rounded-3xl border-transparent border p-6">
+                    <p id="chatbotResponse" class="text-center text-lg font-medium text-white">
+                        Welcome to Royal Reef Restaurant.<br>Let me know when you'd like to reserve a table.
+                    </p>
+                    <div class="flex w-full flex-col">
+                        <div id="upperBound" class="h-2 w-full rounded-t-3xl bg-white text-transparent">a</div>
+                        <div id="userInput" class="ce-placeholder max-h-[22vh] w-full cursor-text overflow-y-auto whitespace-normal break-words rounded-t-none px-4 pb-4 pt-3 text-base text-black bg-white" contenteditable="true" style="-webkit-overflow-scrolling: touch;" data-placeholder="Book or ask a question"></div>
+                        <div class="flex justify-end gap-4 rounded-b-xl bg-white px-4 pb-[10px] pt-4">
+                            <button id="runBtn" type="button" class="rounded-md bg-indigo-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300">Send Message</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="flex flex-col items-center gap-4">
+                <span class="text-base text-white">Chat Logs</span>
+                <div id="chatLogEntries" class="flex w-full max-w-3xl flex-col items-stretch gap-4 rounded-lg border border-slate-800 bg-white p-6"></div>
+            </section>
+        </div>
+    </div>
+    <script>
+        const runBtn = document.getElementById('runBtn');
+        const userInput = document.getElementById('userInput');
+        const chatbotResponse = document.getElementById('chatbotResponse');
+        const chatLogEntries = document.getElementById('chatLogEntries');
+        const refreshBtn = document.getElementById('refreshBtn');
+        let t0;
+        let t1;
+      
+        let messages = [];
+        function renderChatLogs() {
+            chatLogEntries.innerHTML = '';
+            messages.forEach(message => {
+                const logEntry = document.createElement('div');
+                
+                logEntry.className = 'w-full md:max-w-[75%] lg:max-w-[70%] rounded px-5 py-3 text-sm leading-relaxed border shadow-sm text-blue-950 transition';
+
+                if (message.role === 'user') {
+                    logEntry.classList.add('self-end', 'bg-indigo-500/15', 'border-indigo-400/40', 'text-right');
+                    logEntry.textContent = message.content;
+                } else {
+                    logEntry.classList.add('self-start', 'bg-indigo-500/15', 'border-indigo-400/40', 'text-left');
+                    let contentHTML = message.content.replace(/\n/g, '<br/>');
+                    if (message.elapsed !== undefined){
+                        contentHTML += `<span class="ml-3 align-middle text-xs font-medium text-slate-400">[${(message.elapsed/1000).toFixed(0)}s]</span>`;
+                    }
+                    logEntry.innerHTML = contentHTML;
+                }
+                
+                chatLogEntries.appendChild(logEntry);
+            });
+            chatLogEntries.scrollTop = chatLogEntries.scrollHeight;
+        }
+      
+        runBtn.addEventListener('click', async () => {
+            try{
+                const userText = userInput.textContent.trim();
+                if (!userText) return;
+
+                messages.push({ role: 'user', content: userText });
+                renderChatLogs();
+                t0 = performance.now();
+        
+                runBtn.disabled = true;
+                runBtn.textContent = 'Running...';
+                chatbotResponse.textContent = "Wait a moment. We're getting to it.";
+
+                const chatResponse = await fetch('/api/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ messages })
+                });
+
+                if (!chatResponse.ok){
+                const errText = await chatResponse.text();
+                throw new Error(errText);
+                }
+
+                const data = await chatResponse.json();
+                const finalReply = (data.reply ?? "(no reply)").trim();
+                const isBookingCommand = finalReply.startsWith('USER BOOK - [');
+                
+                if (isBookingCommand) {
+                    chatbotResponse.textContent = "Okay, attempting to finalize your booking...";
+
+                    const bookResponse = await fetch('/api/bookFromModel', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ modelResponse: finalReply })
+                    });
+
+                    if (!bookResponse.ok) {
+                        const errText = await bookResponse.text();
+                        throw new Error(`Booking failed: ${errText}`);
+                    }
+
+                    const bookingResult = await bookResponse.json();
+                    chatbotResponse.innerHTML = String(bookingResult.final).replace(/\n/g, '<br/>');
+                    t1 = performance.now();
+                    const elapsed = t1 - t0;
+
+                    messages.push({ role: 'assistant', content: bookingResult.final, elapsed });
+                    renderChatLogs();
+                    
+                    fetchAndRenderTables(); 
+                } else {
+                    t1 = performance.now();
+                    const elapsed = t1 - t0;
+                    
+                    messages.push({ role: 'assistant', content: finalReply, elapsed: elapsed });
+                    chatbotResponse.innerHTML = String(finalReply).replace(/\n/g, '<br/>');
+                    renderChatLogs();
+                    fetchAndRenderTables();
+                }
+
+                userInput.innerHTML = '';
+        
+            } catch(err){
+                console.error(err);
+                chatbotResponse.textContent = `Error: ${err.message}`;
+            } finally{
+                runBtn.disabled = false;
+                runBtn.textContent = 'Send Message';
+            }
+        });
+      
+        async function fetchAndRenderTables() {
+          try {
+            const res = await fetch('/api/getTableOccupancy');
+            if (!res.ok) throw new Error('failed to fetch');
+            const rows = await res.json();
+            const get = (object, ...otherKeys) => {
+              for (const k of otherKeys) if (object[k] !== undefined) return object[k];
+              return undefined;
+            };
+            rows.forEach(row => {
+              const num = get(row, 'TABLENUMBER', 'tableNumber');
+              const occ = get(row, 'OCCUPANCY', 'occupancy');
+              const seats = get(row, 'SEATS', 'seats');
+              if (!num) return;
+              const cell = document.getElementById(`table${num}`);
+              if (cell) cell.textContent = (occ !== undefined && occ !== null) ? occ : '?';
+              const seatsCell = document.getElementById(`table${num}S`);
+              if (seatsCell) seatsCell.textContent = (seats !== undefined && seats !== null) ? seats : '?';
+            });
+          } catch (err) {
+            console.error('table fetch error', err);
+          }
+        }
+
+        async function handleOccClick(table){
+            const tableOcc = document.getElementById(`table${table}`);
+            if (!tableOcc) return;
+
+            const originalState = tableOcc.textContent;
+            let newState;
+            if (originalState === 'occupied') {
+                newState = 'free';
+            } else {
+                newState = 'occupied';
+            }
+
+            tableOcc.textContent = newState;
+
+            try{
+                const response = await fetch('/api/forceUpdate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        table: table,
+                        occupancy: newState
+                    })
+                });
+                if (!response.ok){
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Server responded with an error.');
+                }
+                console.log(`Table ${table} successfully updated to ${newState}`);
+
+            }
+            catch(err){
+                console.warn(err.message);
+                tableOcc.textContent = originalState;
+
+            }
+        }
+
+        async function handleSeatChange(table, numerical){
+            const seatsCell = document.getElementById(`table${table}S`);
+            const originalContent = seatsCell.textContent;
+            const currentSeats = parseInt(originalContent);
+            const newSeats = (isNaN(currentSeats) ? 0 : currentSeats) + numerical;
+            if (newSeats < 1) return;
+            seatsCell.textContent = newSeats;
+            try{
+                const response = await fetch('/api/forceUpdateSeats', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        table: table,
+                        seats: newSeats
+                    })
+                });
+                if (!response.ok){
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Server responded with an error.');
+                }
+                console.log(`Table ${table} successfully updated to seat count ${newSeats}`);
+            }
+            catch(err){
+                console.warn(err.message);
+                seatsCell.textContent = originalContent;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+          fetchAndRenderTables();
+          if (refreshBtn) {
+            refreshBtn.addEventListener('click', async () => {
+                refreshBtn.disabled = true;
+                refreshBtn.classList.add('opacity-75', 'cursor-wait');
+                try {
+                    await fetchAndRenderTables();
+                } finally {
+                    refreshBtn.disabled = false;
+                    refreshBtn.classList.remove('opacity-75', 'cursor-wait');
+                }
+            });
+          }
+        });
+
+      </script>
+</body>
+</html>
